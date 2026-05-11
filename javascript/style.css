@@ -1,0 +1,303 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: cursive;
+
+  /* background: linear-gradient(
+    145deg,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(171, 255, 189, 1) 30%,
+    rgba(230, 255, 246, 1) 40%,
+    rgba(230, 255, 246, 1) 60%,
+    rgba(171, 255, 189, 1) 70%,
+    rgba(0, 0, 0, 1) 100%
+  ); */
+  /* background: linear-gradient(270deg, #0e7dc7, #ffffff); */
+  /* background-size: 400% 400%;
+  animation: mover 3s ease infinite; */
+}
+
+@keyframes mover {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.principal {
+  /* background: rgb(63, 179, 190); */
+  background-color: rgb(0, 189, 126);
+}
+
+.principal header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.menu ul {
+  display: flex;
+  justify-content: center;
+}
+
+.menu ul li {
+  list-style: none;
+}
+
+.menu ul li a {
+  text-decoration: none;
+  display: flex;
+  padding: 1rem 2rem;
+  color: rgb(0, 0, 0);
+  font-size: 1.3rem;
+  transition: all 350ms ease-in-out;
+  position: relative;
+  z-index: 999;
+}
+
+.menu ul li a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: rgb(0, 126, 84);
+  color: rgb(0, 0, 0);
+  transition: all 200ms ease-in-out;
+  z-index: -1;
+}
+
+.menu ul li a:hover::before {
+  height: 100%;
+}
+
+.menu ul li a:hover {
+  color: rgb(255, 255, 255);
+}
+
+.formulario form {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.formulario form div {
+  width: 60%;
+}
+
+.formulario form div label {
+  display: flex;
+  width: 100%;
+  padding: 0.5rem 0;
+  font-weight: bold;
+}
+
+.formulario form div input {
+  display: flex;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 2px solid rgb(27, 194, 104);
+  border-radius: 0.3rem 1rem 0rem;
+  outline: none;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.btn {
+  padding: 2rem 0 0 0;
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn button {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 0.4rem;
+  transition: all 350ms ease-in-out;
+  cursor: pointer;
+  /* box-shadow: 0 0px 5px 5px rgb(150, 150, 150); */
+  box-shadow: 0px 20px 30px -10px rgb(0, 0, 0);
+}
+
+.btn-enviar {
+  background: rgb(124, 255, 174);
+  color: rgb(0, 0, 0);
+}
+
+.btn-cancel-edit {
+  background: rgb(255, 165, 165);
+  color: rgb(0, 0, 0);
+}
+
+.btn-update {
+  background: rgb(157, 211, 255);
+  color: rgb(0, 0, 0);
+}
+
+/* .btn button:hover {
+  background: rgb(27, 194, 104);
+} */
+
+.btn-enviar:hover {
+  background: rgb(27, 194, 104);
+  box-shadow: 0 0 7px 7px rgb(53, 53, 53);
+  /* box-shadow: 0px 20px 30px -3px rgb(0, 0, 0); */
+  color: rgb(255, 255, 255);
+}
+
+.btn-cancel-edit:hover {
+  background: rgb(255, 51, 51);
+  box-shadow: 0 0 7px 7px rgb(53, 53, 53);
+}
+
+.btn-update:hover {
+  background: rgb(11, 124, 216);
+  box-shadow: 0 0 7px 7px rgb(53, 53, 53);
+}
+
+.resultado {
+  margin: 2rem auto;
+  width: 80%;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0 7px 7px rgb(156, 156, 156);
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 20% 35% 15% 15% 15%;
+  background-color: rgb(190, 205, 206);
+  padding: 0 0 0 1rem;
+  align-items: center;
+}
+
+.linha:nth-child(odd) {
+  background-color: rgb(0, 253, 169);
+}
+
+.linha-topo .coluna {
+  font-size: 1.6rem;
+}
+
+.linha .coluna {
+  padding: 0.5rem;
+}
+
+.linha .coluna a {
+  text-decoration: none;
+  font-size: 1.3rem;
+}
+
+.linha .coluna .editar {
+  color: rgb(0, 130, 61);
+  border: 0.2rem solid rgb(0, 130, 61);
+  background-color: rgb(255, 255, 255);
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  transition: all 300ms ease-in-out;
+}
+
+.linha .coluna .editar:hover {
+  background-color: rgb(0, 130, 61);
+  color: rgb(255, 255, 255);
+}
+
+.linha .coluna .deletar {
+  color: rgb(255, 0, 0);
+  border: 0.2rem solid rgb(255, 0, 0);
+  background-color: rgb(255, 255, 255);
+  padding: 0rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 350ms ease-in-out;
+}
+
+.linha .coluna .deletar:hover {
+  color: rgb(255, 255, 255);
+  background-color: rgb(255, 0, 0);
+}
+
+.modal-deletar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 300ms ease-in-out;
+}
+
+.content-modal {
+  background: rgb(255, 255, 255);
+  width: 30%;
+  padding: 2rem;
+  border-radius: 0.6rem;
+  box-shadow: 0px 0px 40px 5px rgb(60, 183, 255);
+}
+
+.btn-modal .btn-deletar,
+.btn-modal .btn-cancelar {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 0.5rem 2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 350ms ease-in-out;
+}
+
+.btn-modal .btn-deletar {
+  border: 0.3rem solid rgb(255, 0, 0);
+  color: rgb(255, 0, 0);
+}
+
+.btn-modal .btn-deletar:hover {
+  background: rgb(255, 0, 0);
+  color: rgb(255, 255, 255);
+}
+
+.btn-modal .btn-cancelar {
+  border: 0.3rem solid rgb(14, 114, 172);
+  color: rgb(14, 114, 172);
+}
+
+.btn-modal .btn-cancelar:hover {
+  background: rgb(14, 114, 172);
+  color: rgb(255, 255, 255);
+}
+
+.hide_modal {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.show_modal {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hide_btn {
+  display: none;
+}
+
+.show_btn {
+  display: block;
+}

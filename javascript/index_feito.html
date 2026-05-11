@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style_feito.css">
+    <title>CRUD</title>
+</head>
+
+<body>
+    <div class="principal">
+        <header>
+            <div class="topo">
+                <picture>
+                    <h1>
+                        logo
+                    </h1>
+                </picture>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Produtos</a></li>
+                    <li><a href="#">Sobre nós</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+    <div class="formulario">
+        <form>
+            <div id="campoNome">
+                <label for="">Nome</label>
+                <input type="text" id="nome" name="nome">
+                <span></span>
+            </div>
+            <div id="campoEmail">
+                <label for="">Email</label>
+                <input type="text" id="email" name="email">
+                <span></span>
+            </div>
+            <div id="campoTelefone">
+                <label for="">Telefone</label>
+                <input type="text" id="telefone" name="telefone">
+                <span></span>
+            </div>
+            <div class="btn">
+                <button class="btn-cadastrar" id="btn">Cadastrar</button>
+                <button class="btn-cancelar hide-btn" id="btnCancelar">Cancelar</button>
+                <button class="btn-atualizar hide-btn" id="btnAtualizar">Atualizar</button>
+            </div>
+            <div id="msg"></div>
+        </form>
+    </div>
+    <section>
+        <div id="resultado" class="resultado">
+
+        </div>
+    </section>
+    <div class="modalDeletar hide" id="modalDeletar">
+        <div class="contentModal">
+            <div class="modalHeader">
+                <h1>Alerta Vermelho!!!!</h1>
+                <h3>
+                    Você está prestes a deletar este indivíduo,
+                    se você realmente deseja deletar clique em Deletar,
+                    se não clique em Cancelar.
+                </h3>
+            </div>
+            <div class="modalBtns">
+                <button class="btnCancelarModal" id="btnCancelarModal">Cancelar</button>
+                <button class="btnDeletarModal" id="btnDeletarModal">Deletar</button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <h1>Rodapé do site</h1>
+    </footer>
+    <script src="./script_feito.js"></script>
+</body>
+
+</html>
+<!-- 
+Create
+Read
+Update
+Delete
+-->

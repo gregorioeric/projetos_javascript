@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Paginação de Array de Objetos</title>
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        margin: 24px;
+      }
+      .controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      }
+      .pagination {
+        display: flex;
+        gap: 6px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .pagination button {
+        padding: 6px 10px;
+        border: 1px solid #ddd;
+        background: #fff;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .pagination button[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .pagination .active {
+        background: #eee;
+        font-weight: 600;
+      }
+      .stats {
+        margin-bottom: 8px;
+        color: #555;
+      }
+      input[type="search"] {
+        padding: 6px 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+      select {
+        padding: 6px 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Paginação de Usuários</h1>
+
+    <div class="controls">
+      <label>
+        Buscar por nome:
+        <input id="search" type="search" placeholder="Ex.: Ana, Carlos..." />
+      </label>
+
+      <label>
+        Itens por página:
+        <select id="pageSize">
+          <option>5</option>
+          <option selected>10</option>
+          <option>20</option>
+          <option>50</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="stats" id="stats"></div>
+    <div class="list" id="list"></div>
+
+    <div class="pagination" id="pagination"></div>
+
+    <script>
+      // --- Dados de exemplo (poderiam ser produtos ou usuários) ---
+      const users = Array.from({ length: 87 }).map((_, i) => ({
+        id: i + 1,
+        name:
+          [
+            "Ana",
+            "Bruno",
+            "Carla",
+            "Diego",
+            "Eva",
+            "Fabio",
+            "Gi",
+            "Hugo",
+            "Iara",
+            "João",
+          ][i % 10] +
+          " " +
+          (i + 1),
+        email: `user${i + 1}@exemplo.com`,
+        role: ["viewer", "editor", "admin"][i % 3],
+      }));
+
+      // --- Estado de paginação/filtragem ---
+      const state = {
+        page: 1, // página atual (1-based)
+        pageSize: 10, // itens por página
+        query: "", // termo de busca
+      };
+
+      // --- Utilidades de paginação ---
+      function paginate(array, page, pageSize) {
+        // Garante limites para evitar "página fora do intervalo"
+        const total = array.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        const safePage = Math.min(Math.max(1, page), totalPages);
+
+        const start = (safePage - 1) * pageSize; // índice inicial (0-based)
+        const end = start + pageSize; // índice final (não-inclusivo)
+        const slice = array.slice(start, end);
+
+        return {
+          slice,
+          total,
+          totalPages,
+          page: safePage,
+          startIndex: start,
+          endIndex: Math.min(end, total),
+        };
+      }
+
+      function filterData(data, query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return data;
+        // Ex.: filtrando por 'name' (troque para campos de produto se necessário)
+        return data.filter((u) => u.name.toLowerCase().includes(q));
+      }
+
+      // --- Renderização da lista ---
+      const listEl = document.getElementById("list");
+      const statsEl = document.getElementById("stats");
+      const paginationEl = document.getElementById("pagination");
+
+      function render() {
+        const filtered = filterData(users, state.query);
+        const { slice, total, totalPages, page, startIndex, endIndex } =
+          paginate(filtered, state.page, state.pageSize);
+
+        // Atualiza stats
+        if (total === 0) {
+          statsEl.textContent = "Nenhum resultado.";
+        } else {
+          statsEl.textContent = `Mostrando ${
+            startIndex + 1
+          }–${endIndex} de ${total} resultados • Página ${page} de ${totalPages}`;
+        }
+
+        // Renderiza cards
+        listEl.innerHTML = slice
+          .map(
+            (u) => `
+        <article class="card">
+          <h3>${u.name}</h3>
+          <p><strong>Email:</strong> ${u.email}</p>
+          <p><strong>Função:</strong> ${u.role}</p>
+          <small><code>ID: ${u.id}</code></small>
+        </article>
+      `
+          )
+          .join("");
+
+        // Renderiza paginação
+        renderPagination(totalPages, page);
+      }
+
+      function renderPagination(totalPages, currentPage) {
+        // Cria botões: « primeira, ‹ anterior, números, próxima ›, última »
+        const btn = (
+          label,
+          page,
+          disabled = false,
+          active = false,
+          title = ""
+        ) =>
+          `<button ${disabled ? "disabled" : ""} data-page="${page}" class="${
+            active ? "active" : ""
+          }" title="${title}">${label}</button>`;
+
+        const parts = [];
+        parts.push(btn("«", 1, currentPage === 1, false, "Primeira página"));
+        parts.push(
+          btn("‹", currentPage - 1, currentPage === 1, false, "Página anterior")
+        );
+
+        // Números (janela ao redor da página atual)
+        const windowSize = 2; // 2 para cada lado -> mostra até 5 números
+        const start = Math.max(1, currentPage - windowSize);
+        const end = Math.min(totalPages, currentPage + windowSize);
+
+        if (start > 1) parts.push(`<span>…</span>`);
+        for (let p = start; p <= end; p++) {
+          parts.push(
+            btn(String(p), p, false, p === currentPage, `Ir para a página ${p}`)
+          );
+        }
+        if (end < totalPages) parts.push(`<span>…</span>`);
+
+        parts.push(
+          btn(
+            "›",
+            currentPage + 1,
+            currentPage === totalPages,
+            false,
+            "Próxima página"
+          )
+        );
+        parts.push(
+          btn(
+            "»",
+            totalPages,
+            currentPage === totalPages,
+            false,
+            "Última página"
+          )
+        );
+
+        paginationEl.innerHTML = parts.join("");
+      }
+
+      // --- Eventos (com delegação para os botões da paginação) ---
+      document.getElementById("search").addEventListener("input", (e) => {
+        state.query = e.target.value;
+        state.page = 1; // ao filtrar, volte para a página 1
+        render();
+      });
+
+      document.getElementById("pageSize").addEventListener("change", (e) => {
+        state.pageSize = Number(e.target.value);
+        state.page = 1; // ao mudar o tamanho da página, volte para 1
+        render();
+      });
+
+      paginationEl.addEventListener("click", (e) => {
+        if (e.target.matches("button[data-page]")) {
+          const page = Number(e.target.getAttribute("data-page"));
+          state.page = page;
+          render();
+        }
+      });
+
+      // Primeira renderização
+      render();
+    </script>
+  </body>
+</html>

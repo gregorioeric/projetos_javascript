@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <section>
+        <div class="container" id="container">
+          <button type="button" id="btn-open-login">Open Modal Login</button>
+          <button type="button" id="btn-open-register">
+            Open Modal Sign up
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Login -->
+    <div class="modal modal__login hide__login" id="modal-login">
+      <div class="container__modal" id="container-modal">
+        <header>
+          <h2>Modal Login</h2>
+          <button type="button" id="close-modal" class="close__modal">x</button>
+        </header>
+        <div class="content-modal">
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus
+            exercitationem quaerat labore sunt ad! Provident beatae perferendis
+            harum veniam dolorem exercitationem quisquam repellat quam possimus
+            et. Nisi optio illum reiciendis.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Register -->
+    <div class="modal modal__register hide__register" id="modal-register">
+      <div class="container__modal" id="container-modal">
+        <header>
+          <h2>Modal Register</h2>
+          <button type="button" id="close-modal" class="close__modal">x</button>
+        </header>
+        <div class="content-modal">
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus
+            exercitationem quaerat labore sunt ad! Provident beatae perferendis
+            harum veniam dolorem exercitationem quisquam repellat quam possimus
+            et. Nisi optio illum reiciendis.
+          </p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./assets/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Centralizar Botões</title>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <h1 class="visually-hidden">Exemplo de Formulários com Modais (sem &lt;dialog&gt;)</h1>
+  </header>
+
+  <main id="app-root">
+    <section class="cta" aria-labelledby="acoes-title">
+      <h2 id="acoes-title" class="visually-hidden">Ações principais</h2>
+      <div class="container">
+        <button id="btn-open-login" type="button">Login</button>
+        <button id="btn-open-register" type="button">Cadastrar</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Login -->
+  <div class="modal hide" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="modal-login-title" aria-describedby="modal-login-desc">
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__content" tabindex="-1">
+      <header class="modal__header">
+        <h2 id="modal-login-title">Entrar</h2>
+        <p id="modal-login-desc" class="visually-hidden">Formulário de acesso ao sistema</p>
+        <button class="modal__close" type="button" aria-label="Fechar" data-close="true">×</button>
+      </header>
+
+      <form id="form-login" novalidate>
+        <fieldset>
+          <legend class="visually-hidden">Credenciais de acesso</legend>
+
+          <div class="input email">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" autocomplete="email" required />
+            <div class="msg" aria-live="polite"></div>
+          </div>
+
+          <div class="input password">
+            <label for="login-password">Senha</label>
+            <input type="password" id="login-password" name="password" autocomplete="current-password" minlength="6"
+              required />
+            <div class="msg" aria-live="polite"></div>
+          </div>
+        </fieldset>
+
+        <footer class="actions">
+          <button type="submit">Entrar</button>
+          <button type="button" data-close="true">Cancelar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Cadastro -->
+  <div class="modal hide" id="modal-register" role="dialog" aria-modal="true" aria-labelledby="modal-register-title"
+    aria-describedby="modal-register-desc">
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__content" tabindex="-1">
+      <header class="modal__header">
+        <h2 id="modal-register-title">Criar conta</h2>
+        <p id="modal-register-desc" class="visually-hidden">Formulário de cadastro de usuário</p>
+        <button class="modal__close" type="button" aria-label="Fechar" data-close="true">×</button>
+      </header>
+
+      <form id="form-register" novalidate>
+        <fieldset>
+          <legend class="visualmente-hidden">Dados do cadastro</legend>
+
+          <div class="input name">
+            <label for="reg-name">Nome</label>
+            <input type="text" id="reg-name" name="name" autocomplete="name" required />
+            <div class="msg" aria-live="polite"></div>
+          </div>
+
+          <div class="input email">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" name="email" autocomplete="email" required />
+            <div class="msg" aria-live="polite"></div>
+          </div>
+
+          <div class="input password">
+            <label for="reg-password">Senha</label>
+            <input type="password" id="reg-password" name="password" autocomplete="new-password" minlength="6"
+              required />
+            <div class="msg" aria-live="polite"></div>
+          </div>
+        </fieldset>
+
+        <footer class="actions">
+          <button type="submit" id="btn-cadastrar-register">Cadastrar</button>
+          <button type="button" data-close="true">Cancelar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script src="./assets/js/script.js"></script>
+
+  <!-- Utilitário de acessibilidade -->
+  <style>
+    .visually-hidden {
+      position: absolute !important;
+      height: 1px;
+      width: 1px;
+      overflow: hidden;
+      clip: rect(1px, 1px, 1px, 1px);
+      white-space: nowrap;
+    }
+  </style>
+</body>
+
+</html>

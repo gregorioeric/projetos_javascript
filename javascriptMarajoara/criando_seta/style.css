@@ -1,0 +1,26 @@
+.container-seta {
+  position: relative; /* O pai define o contexto */
+  width: 200px;
+  padding: 20px;
+  background-color: #3498db;
+  color: white;
+  text-align: center;
+  border-radius: 5px;
+  margin: 50px auto; /* Centraliza a caixa na página para melhor visualização */
+}
+
+/* O pseudo-elemento será a seta */
+.container-seta::after {
+  content: "";
+  position: absolute; /* Posiciona em relação ao .container-seta */
+  bottom: -10px; /* Metade da altura da seta para fora da caixa */
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza horizontalmente */
+
+  /* Cria o formato triangular */
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #3498db; /* Apenas esta borda tem cor (a mesma cor de fundo da caixa) */
+}

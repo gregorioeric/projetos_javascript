@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <title>Centralizar Botões</title>
+  </head>
+
+  <body>
+    <main>
+      <section>
+        <!-- <h2 id="acoes-title" class="visually-hidden">Ações principais</h2> -->
+        <div class="container">
+          <button id="btn-open-modal-login" class="btn__open__modal__login">
+            Login
+          </button>
+          <button
+            id="btn-open-modal-register"
+            class="btn__open__modal__register"
+          >
+            Cadastrar
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Login -->
+    <div class="modal-login hide-modal" id="modal-login">
+      <div class="content-modal hide-modal-content" id="modal-login-content">
+        <header>
+          <h1>Modal Login</h1>
+          <button
+            class="close__modal"
+            id="close-modal-login"
+            type="button"
+            aria-label="Fechar"
+            data-close="true"
+          >
+            X
+          </button>
+        </header>
+        <form id="form__login">
+          <footer>
+            <button type="submit" class="btn__login" id="btn-login">
+              Login
+            </button>
+            <button type="button" class="btn__cancelar" id="btn-cancelar-login">
+              Cancelar
+            </button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Cadastro -->
+    <div class="modal-register hide-modal" id="modal-register">
+      <div class="content-modal hide-modal-content" id="modal-register-content">
+        <form class="formulario" id="formulario">
+          <header>
+            <h2>Modal Cadastro</h2>
+            <button
+              class="close__modal"
+              id="close-modal-register"
+              type="button"
+              aria-label="Fechar"
+              data-close="true"
+            >
+              X
+            </button>
+          </header>
+          <div class="form-content">
+            <div class="input name">
+              <label for="name">Name</label>
+              <input type="text" name="name" id="name" />
+              <div class="msg">Mensagem</div>
+            </div>
+            <div class="input email">
+              <label for="email">Email</label>
+              <input type="text" name="email" id="email" />
+              <div class="msg">Mensagem</div>
+            </div>
+            <div class="input password">
+              <label for="password">Senha</label>
+              <input type="text" name="password" id="password" />
+              <div class="msg">Mensagem</div>
+            </div>
+          </div>
+          <footer>
+            <button type="submit" id="btn-register" class="btn__register">
+              Cadastrar
+            </button>
+            <button
+              type="button"
+              id="btn-cancelar-register"
+              class="btn__cancelar"
+            >
+              Cancelar
+            </button>
+          </footer>
+        </form>
+      </div>
+    </div>
+    <script src="./assets/js/script.js"></script>
+  </body>
+</html>

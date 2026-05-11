@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>CRUD</title>
+  </head>
+
+  <body>
+    <div class="principal">
+      <header>
+        <div class="topo">
+          <picture>
+            <h1>logo</h1>
+          </picture>
+        </div>
+        <nav class="menu">
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Produtos</a></li>
+            <li><a href="#">Sobre nós</a></li>
+            <li><a href="#">Contato</a></li>
+          </ul>
+        </nav>
+      </header>
+    </div>
+    <span>Testando a span</span>
+    <div class="formulario">
+      <form>
+        <div>
+          <label for="">Nome</label>
+          <input type="text" id="nome" name="nome" />
+        </div>
+        <div>
+          <label for="">Email</label>
+          <input type="text" id="email" name="email" />
+        </div>
+        <div>
+          <label for="">Telefone</label>
+          <input type="text" id="telefone" name="telefone" />
+        </div>
+        <div class="btn">
+          <button class="btn-enviar show_btn" id="btn">Enviar</button>
+          <button class="btn-cancel-edit hide_btn" id="btn-cancel-edit">
+            Cancelar
+          </button>
+          <button class="btn-update hide_btn" id="btn-update">Atualizar</button>
+        </div>
+      </form>
+    </div>
+    <section>
+      <div id="resultado" class="resultado"></div>
+    </section>
+
+    <div class="modal-deletar hide_modal" id="modal__deletar">
+      <div class="content-modal">
+        <h2>Deletar Usuário</h2>
+        <p>
+          Você realmente deseja deletar este usuário, se sim clique em
+          <strong>Deletar</strong> caso não deseja deletar clique em Cancelar!
+        </p>
+        <div class="btn-modal" id="btn__modal">
+          <button class="btn-deletar" id="btn-deletar">Deletar</button>
+          <button class="btn-cancelar" id="cancelar">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!-- 
+Create
+Read
+Update
+Delete
+-->

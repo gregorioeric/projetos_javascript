@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Login com localStorage (DEMO)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      font-family: system-ui, Arial, sans-serif;
+    }
+
+    body {
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    h1 {
+      margin-bottom: 4px;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+
+    .row {
+      display: grid;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn {
+      background: #111;
+      color: #fff;
+    }
+
+    .btn.outline {
+      background: #fff;
+      color: #111;
+      border: 1px solid #111;
+    }
+
+    .muted {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .ok {
+      color: #0a7a37;
+    }
+
+    .err {
+      color: #b00020;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app {
+      border: 2px dashed #0a7a37;
+      background: #f4fff7;
+    }
+
+    code {
+      background: #f6f6f6;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Demo: Cadastro & Login (Client-side)</h1>
+  <p class="muted">Apenas para estudo — <strong>não use em produção</strong>.</p>
+
+  <div id="auth-views">
+    <!-- Login -->
+    <div id="login-card" class="card">
+      <h2>Entrar</h2>
+      <div class="row">
+        <input id="login-email" type="email" placeholder="E-mail" autocomplete="username" />
+        <input id="login-pass" type="password" placeholder="Senha" autocomplete="current-password" />
+        <button id="btn-login" class="btn">Entrar</button>
+        <div class="muted">Não tem conta? <a href="#" id="go-register">Cadastre-se</a></div>
+      </div>
+      <div id="login-msg"></div>
+    </div>
+
+    <!-- Cadastro -->
+    <div id="register-card" class="card hidden">
+      <h2>Criar conta</h2>
+      <div class="row">
+        <input id="reg-name" type="text" placeholder="Seu nome" />
+        <input id="reg-email" type="email" placeholder="E-mail" autocomplete="username" />
+        <input id="reg-pass" type="password" placeholder="Senha" autocomplete="new-password" />
+        <input id="reg-pass2" type="password" placeholder="Confirmar senha" autocomplete="new-password" />
+        <button id="btn-register" class="btn">Cadastrar</button>
+        <div class="muted">Já tem conta? <a href="#" id="go-login">Fazer login</a></div>
+      </div>
+      <div id="register-msg"></div>
+    </div>
+  </div>
+
+  <!-- App protegido -->
+  <div id="app" class="card app hidden">
+    <div class="toolbar">
+      <div>🔒 Área autenticada — <strong id="whoami"></strong></div>
+      <div>
+        <button id="btn-logout" class="btn outline">Sair</button>
+      </div>
+    </div>
+    <p>Bem-vindo! Este conteúdo só aparece quando a sessão está válida.</p>
+    <ul>
+      <li>Seu token (inseguro, apenas demo): <code id="tok"></code></li>
+      <li>Armazenamento local: <code>localStorage</code></li>
+      <li>Hash de senhas com <code>PBKDF2 + SHA-256</code> e <em>salt</em>.</li>
+    </ul>
+  </div>
+
+  <script>
+    /** =============================
+     *  Utilidades de segurança (DEMO)
+     *  =============================
+     *  - PBKDF2 (Web Crypto) para derivar um hash da senha com salt.
+     *  - Iterações moderadas (100k) — ajuste conforme desempenho do dispositivo.
+     *  - Armazena {email, name, salt, iterations, hashBase64} no localStorage.
+     */
+
+    const STORAGE_USERS_KEY = "demo_users_v1";          // Array de usuários
+    const STORAGE_SESSIONS_KEY = "demo_sessions_v1";    // Mapa token->email
+    const COOKIE_SESSION = "demo_session";              // Nome do cookie de sessão
+    const PBKDF2_ITER = 100_000;                        // Iterações (demonstração)
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || "[]");
+    }
+    function setUsers(users) {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+    }
+    function getSessions() {
+      return JSON.parse(localStorage.getItem(STORAGE_SESSIONS_KEY) || "{}");
+    }
+    function setSessions(map) {
+      localStorage.setItem(STORAGE_SESSIONS_KEY, JSON.stringify(map));
+    }
+    function toBase64(buf) {
+      const bytes = new Uint8Array(buf);
+      let s = "";
+      bytes.forEach(b => s += String.fromCharCode(b));
+      return btoa(s);
+    }
+    function fromBase64(b64) {
+      const s = atob(b64);
+      const bytes = new Uint8Array(s.length);
+      for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+      return bytes.buffer;
+    }
+    function randomBytes(len = 16) {
+      const a = new Uint8Array(len);
+      crypto.getRandomValues(a);
+      return a;
+    }
+
+    // Deriva um hash com PBKDF2 (retorna base64)
+    async function pbkdf2Hash(password, saltBytes, iterations = PBKDF2_ITER) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw", enc.encode(password), { name: "PBKDF2" }, false, ["deriveBits", "deriveKey"]
+      );
+      // Deriva 256 bits (32 bytes)
+      const bits = await crypto.subtle.deriveBits(
+        {
+          name: "PBKDF2",
+          hash: "SHA-256",
+          salt: saltBytes,
+          iterations
+        },
+        keyMaterial,
+        256
+      );
+      return toBase64(bits);
+    }
+
+    // Cookies (nota: não é possível definir HttpOnly via JS)
+    function setCookie(name, value, { days = 7, sameSite = "Lax", secure = location.protocol === "https:" } = {}) {
+      const d = new Date();
+      d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+      let cookie = `${name}=${encodeURIComponent(value)}; expires=${d.toUTCString()}; path=/; SameSite=${sameSite}`;
+      if (secure) cookie += "; Secure";
+      document.cookie = cookie;
+    }
+    function getCookie(name) {
+      return document.cookie
+        .split("; ")
+        .map(v => v.split("="))
+        .reduce((acc, [k, val]) => (acc[k] = val, acc), {})[name] ? decodeURIComponent(document.cookie
+          .split("; ")
+          .find(row => row.startsWith(name + "="))
+          .split("=")[1]) : null;
+    }
+    function deleteCookie(name) {
+      document.cookie = `${name}=; Max-Age=0; path=/`;
+    }
+
+    // Cria usuário
+    async function registerUser({ name, email, password }) {
+      email = email.trim().toLowerCase();
+      const users = getUsers();
+      if (users.some(u => u.email === email)) throw new Error("E-mail já cadastrado.");
+      if (password.length < 6) throw new Error("A senha deve ter pelo menos 6 caracteres.");
+      const salt = randomBytes(16);
+      const hash = await pbkdf2Hash(password, salt, PBKDF2_ITER);
+      users.push({
+        name,
+        email,
+        iterations: PBKDF2_ITER,
+        salt: toBase64(salt),
+        hashBase64: hash,
+        createdAt: new Date().toISOString()
+      });
+      setUsers(users);
+    }
+
+    // Autentica + cria “sessão”
+    async function loginUser({ email, password }) {
+      email = email.trim().toLowerCase();
+      const users = getUsers();
+      const user = users.find(u => u.email === email);
+      if (!user) throw new Error("Usuário/senha inválidos.");
+      const salt = fromBase64(user.salt);
+      const calc = await pbkdf2Hash(password, salt, user.iterations || PBKDF2_ITER);
+      if (calc !== user.hashBase64) throw new Error("Usuário/senha inválidos.");
+      // Gera token “de sessão”
+      const token = toBase64(randomBytes(24));
+      const sessions = getSessions();
+      sessions[token] = email;
+      setSessions(sessions);
+      setCookie(COOKIE_SESSION, token, { days: 7 }); // NÃO HttpOnly (limitação do browser)
+      return { token, email, name: user.name };
+    }
+
+    // Verifica sessão atual
+    function getCurrentUser() {
+      const token = getCookie(COOKIE_SESSION);
+      if (!token) return null;
+      const sessions = getSessions();
+      const email = sessions[token];
+      if (!email) return null;
+      const user = getUsers().find(u => u.email === email);
+      return user ? { email: user.email, name: user.name, token } : null;
+    }
+
+    // Logout
+    function logout() {
+      const token = getCookie(COOKIE_SESSION);
+      if (token) {
+        const sessions = getSessions();
+        delete sessions[token];
+        setSessions(sessions);
+      }
+      deleteCookie(COOKIE_SESSION);
+    }
+
+    // ===== UI / Fluxo =====
+    const el = (id) => document.getElementById(id);
+    const loginCard = el("login-card");
+    const registerCard = el("register-card");
+    const appCard = el("app");
+    const whoami = el("whoami");
+    const tok = el("tok");
+
+    function show(view) {
+      loginCard.classList.add("hidden");
+      registerCard.classList.add("hidden");
+      appCard.classList.add("hidden");
+      view.classList.remove("hidden");
+    }
+
+    function showMessage(id, msg, ok = false) {
+      const box = el(id);
+      box.className = ok ? "ok" : "err";
+      box.textContent = msg;
+    }
+
+    function clearMessage(id) { el(id).textContent = ""; }
+
+    async function init() {
+      const cur = getCurrentUser();
+      if (cur) {
+        whoami.textContent = `${cur.name} (${cur.email})`;
+        tok.textContent = cur.token.slice(0, 16) + "...";
+        show(appCard);
+      } else {
+        show(loginCard);
+      }
+    }
+
+    el("go-register").addEventListener("click", (e) => {
+      e.preventDefault();
+      clearMessage("login-msg");
+      show(registerCard);
+    });
+    el("go-login").addEventListener("click", (e) => {
+      e.preventDefault();
+      clearMessage("register-msg");
+      show(loginCard);
+    });
+
+    el("btn-register").addEventListener("click", async () => {
+      clearMessage("register-msg");
+      const name = el("reg-name").value.trim();
+      const email = el("reg-email").value.trim();
+      const pass = el("reg-pass").value;
+      const pass2 = el("reg-pass2").value;
+
+      if (!name || !email || !pass || !pass2) {
+        showMessage("register-msg", "Preencha todos os campos.");
+        return;
+      }
+      if (pass !== pass2) {
+        showMessage("register-msg", "As senhas não coincidem.");
+        return;
+      }
+      try {
+        await registerUser({ name, email, password: pass });
+        showMessage("register-msg", "Cadastro realizado com sucesso! Agora faça login.", true);
+        setTimeout(() => show(loginCard), 800);
+      } catch (err) {
+        showMessage("register-msg", err.message || "Erro ao cadastrar.");
+      }
+    });
+
+    el("btn-login").addEventListener("click", async () => {
+      clearMessage("login-msg");
+      const email = el("login-email").value.trim();
+      const pass = el("login-pass").value;
+      if (!email || !pass) {
+        showMessage("login-msg", "Informe e-mail e senha.");
+        return;
+      }
+      try {
+        const { token, email: em } = await loginUser({ email, password: pass });
+        const user = getCurrentUser(); // re-lê sessão
+        whoami.textContent = `${user.name} (${em})`;
+        tok.textContent = token.slice(0, 16) + "...";
+        show(appCard);
+      } catch (err) {
+        showMessage("login-msg", err.message || "Falha no login.");
+      }
+    });
+
+    el("btn-logout").addEventListener("click", () => {
+      logout();
+      show(loginCard);
+    });
+
+    init();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,261 @@
+*, *::before, *::after{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+*{
+    font-family: cursive;
+}
+
+body{
+    background: linear-gradient(145deg,rgba(0, 68, 77, 1) 0%, rgba(100, 180, 189, 1) 29%, rgba(137, 198, 205, 1) 37%, rgba(255, 255, 255, 1) 100%);
+}
+
+a{
+    text-decoration: none;
+}
+
+.principal{
+    background: rgb(63, 179, 190);
+}
+
+.principal header{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.menu ul{
+    display: flex;
+    justify-content: center;
+}
+
+.menu ul li{
+    list-style: none;
+}
+
+.menu ul li a{
+    text-decoration: none;
+    display: flex;
+    padding: 1rem 2rem;
+    color: rgb(0, 0, 0);
+    font-size: 1.3rem;
+    transition: all 350ms ease-in-out;
+}
+
+.menu ul li a:hover{
+    background: rgba(255, 255, 255, 0.527);
+}
+
+.formulario form{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.formulario form div{
+    width: 60%;
+}
+
+.formulario form div label{
+    display: flex;
+    width: 100%;
+    padding: .5rem 0;
+    font-weight: bold;
+}
+
+.formulario form div input{
+    display: flex;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: 0.2rem solid rgb(0, 98, 107);
+    border-radius: 0.3rem 1rem 0rem;
+    outline: none;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.btn{
+    padding: 2rem 0 0 0;
+    display: flex;
+    gap: 2rem;
+}
+
+.btn .btn-cadastrar, .btn .btn-cancelar, .btn .btn-atualizar{
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    transition: all 350ms ease-in-out;
+    cursor: pointer;
+}
+
+.btn .btn-cadastrar{
+    background: rgb(148, 238, 247);
+}
+
+.btn .btn-cancelar{
+    background: rgb(255, 196, 196);
+}
+
+.btn-atualizar{
+    background: rgb(148, 252, 134);
+}
+
+.btn .btn-cadastrar:hover{
+    background: rgb(63, 179, 190);
+}
+
+.btn .btn-cancelar:hover{
+    background: rgb(255, 0, 0);
+    color: rgb(255, 255, 255);
+}
+
+.btn .btn-atualizar:hover{
+    background: rgb(19, 160, 0);
+    color: rgb(255, 255, 255);
+}
+
+.resultado{
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    margin: 2rem auto;
+    background-color: rgb(199, 199, 199);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0px 0px 10px 2px;
+}
+
+.linha{
+    display: grid;
+    grid-template-columns: 20% 35% 15% 15% 15%;
+    /* grid-template-columns: repeat(auto-fit, minmax(30%, 1fr)); */
+    padding: 0.5rem 1rem;
+}
+
+.linha-topo{
+    font-size: 1.4rem;
+}
+
+/* .linha-topo .coluna{
+    border-bottom: 0.2rem solid rgb(255, 255, 255);
+} */
+
+.linha:nth-child(odd) {
+    background-color: rgb(63, 179, 190);
+    color: rgb(255, 255, 255);
+}
+
+/* .linha:nth-child(odd) .coluna a {
+    color: rgb(255, 255, 255);
+} */
+
+footer{
+    display: flex;
+    padding: 4rem 0;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(63, 179, 190);
+    color: rgb(0, 0, 0);
+}
+
+
+.msg{
+    padding: 1rem 0;
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 1.5rem;
+    background-color: rgb(255, 192, 192);
+    color: rgb(255, 0, 0);
+    font-weight: bold;
+}
+
+.msg-input{
+    border: 1px solid red !important;
+}
+
+.col04, .col05{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.col01, .col02, .col03{
+    display: flex;
+    justify-content: left;
+    align-items: center;
+}
+
+.btn-editar, .btn-deletar{
+    display: flex;
+    padding: 0.2rem 0.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 0.5rem;
+    color: rgb(0, 0, 0);
+    background: rgba(255, 255, 255, 0.582);
+    transition: all 350ms ease-in-out;
+}
+
+.btn-editar{
+    border: 2px solid rgb(19, 160, 0);
+}
+
+.btn-deletar{
+    border: 2px solid rgb(255, 0, 0);
+}
+
+.btn-editar:hover{
+    background: rgb(19, 160, 0);
+    color: rgb(255, 255, 255);
+}
+
+.btn-deletar:hover{
+    background: rgb(255, 0, 0);
+    color: rgb(255, 255, 255);
+}
+
+
+.modalDeletar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.712);
+    z-index: 99;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contentModal{
+    width: 50%;
+    padding: 2rem 4rem;
+    background: rgb(255, 255, 255);
+}
+
+.show{
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 300ms ease-in-out, visibility 300ms ease-in-out;
+}
+
+.hide{
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 300ms ease-in-out, visibility 300ms ease-in-out;
+}
+
+.hide-btn{
+    display: none;
+}
+
+.show-btn{
+    display: block;
+}

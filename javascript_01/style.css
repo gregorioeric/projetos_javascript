@@ -1,0 +1,44 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+img{
+    max-width: 100%;
+}
+
+li{
+    list-style: none;
+}
+
+a{
+    text-decoration: none;
+}
+
+.topo-principal{
+    /* border: 2px solid rgb(228, 143, 47); */
+    background-color: rgb(25, 47, 97);
+    /* margin: 1rem;
+    padding: 2rem; */
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.logo{
+    width: 100px;
+    /* border: 2px solid rgb(251, 255, 1); */
+}
+
+.menu{
+    /* border: 2px solid rgb(241, 30, 157); */
+    /* width: 100%; */
+}
+
+.menu ul{
+    display: flex;
+    gap: 1rem;
+    justify-content: right;
+    align-items: center;
+}

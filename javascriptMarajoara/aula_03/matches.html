@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exemplo e.target.matches()</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+      .btn {
+        padding: 8px 12px;
+        margin: 5px;
+        border: none;
+        color: white;
+        cursor: pointer;
+      }
+      .btn-danger {
+        background-color: red;
+      }
+      .btn-success {
+        background-color: green;
+      }
+      .item-list {
+        margin-top: 20px;
+        padding: 0;
+        list-style: none;
+      }
+      .item-list li {
+        background: #eee;
+        padding: 8px;
+        margin: 4px 0;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Exemplo de uso do e.target.matches()</h1>
+
+    <button class="btn btn-danger">Botão Perigo</button>
+    <button class="btn btn-success">Botão Sucesso</button>
+
+    <ul class="item-list">
+      <li class="item">Item 1</li>
+      <li class="item">Item 2</li>
+      <li class="item">Item 3</li>
+    </ul>
+
+    <script>
+      // Delegação de eventos para o documento inteiro
+      document.addEventListener("click", function (e) {
+        // Se clicou em um botão de perigo
+        if (e.target.matches(".btn-danger")) {
+          alert("⚠ Você clicou no botão de perigo!");
+        }
+
+        // Se clicou em um botão de sucesso
+        if (e.target.matches(".btn-success")) {
+          alert("✅ Você clicou no botão de sucesso!");
+        }
+
+        // Se clicou em um item da lista
+        if (e.target.matches("li.item")) {
+          alert("📌 Você clicou no " + e.target.textContent);
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+
+input{
+    outline: none;
+}
+
+.msg_nome{
+    border: 2px solid rgb(255, 0, 0);
+    border-radius: 0.4rem;
+}

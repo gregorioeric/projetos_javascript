@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>e.target.matches() com duas divs</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+      .container {
+        display: flex;
+        gap: 40px;
+      }
+      .lista,
+      .textos {
+        padding: 20px;
+        border: 1px solid #ccc;
+        width: 200px;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        background: #eee;
+        padding: 8px;
+        margin: 4px 0;
+        cursor: pointer;
+      }
+      p {
+        background: #f9f9f9;
+        padding: 8px;
+        margin: 4px 0;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Exemplo com duas divs separadas</h1>
+
+    <div class="container">
+      <!-- Div com lista -->
+      <div class="lista">
+        <h3>Lista</h3>
+        <ul>
+          <li class="item">Item 1</li>
+          <li class="item">Item 2</li>
+          <li class="item">Item 3</li>
+        </ul>
+      </div>
+
+      <!-- Div com parágrafos -->
+      <div class="textos">
+        <h3>Textos</h3>
+        <p class="texto">Parágrafo A</p>
+        <p class="texto">Parágrafo B</p>
+        <p class="texto">Parágrafo C</p>
+      </div>
+    </div>
+
+    <script>
+      // Evento para a div da lista
+      document.querySelector(".lista").addEventListener("click", function (e) {
+        if (e.target.matches("li.item")) {
+          alert("📌 Você clicou no " + e.target.textContent);
+        }
+      });
+
+      // Evento para a div dos textos
+      document.querySelector(".textos").addEventListener("click", function (e) {
+        if (e.target.matches("p.texto")) {
+          alert("📝 Você clicou em: " + e.target.textContent);
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+}
+
+/* .container {
+  height: 300px;
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  grid-auto-flow: column;
+} */
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+}
+
+.modal__login.hide__login,
+.hide__register {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.modal__login.show,
+.modal__register.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal__login,
+.modal__register {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgb(0, 0, 0, 0.7);
+  transition: all 350ms ease-in-out;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container__modal {
+  width: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2rem;
+  backdrop-filter: blur(5px);
+}

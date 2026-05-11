@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercícios de Lógica com JavaScript</title>
+</head>
+<body>
+  <h1>Exercícios de Lógica com JavaScript (console)</h1>
+  <p>Abra o console do navegador para ver os resultados.</p>
+
+  <script>
+    // Exercício 1: Par ou Ímpar
+    let numero = 7;
+    if (numero % 2 === 0) {
+      console.log("Exercício 1: O número é par.");
+    } else {
+      console.log("Exercício 1: O número é ímpar.");
+    }
+
+    // Exercício 2: Avaliação de Nota
+    let nota = 6.5;
+    if (nota >= 7) {
+      console.log("Exercício 2: Aluno aprovado.");
+    } else if (nota >= 5) {
+      console.log("Exercício 2: Aluno em recuperação.");
+    } else {
+      console.log("Exercício 2: Aluno reprovado.");
+    }
+
+    // Exercício 3: Soma de 1 a 10
+    let soma = 0;
+    for (let i = 1; i <= 10; i++) {
+      soma += i;
+    }
+    console.log("Exercício 3: Soma de 1 a 10 =", soma);
+
+    // Exercício 4: Contagem Regressiva
+    let contador = 5;
+    while (contador >= 1) {
+      console.log("Exercício 4: Contagem:", contador);
+      contador--;
+    }
+
+    // Exercício 5: Verificar Login
+    let usuario = "admin";
+    let senha = "12345";
+    if (usuario === "admin" && senha === "12345") {
+      console.log("Exercício 5: Login bem-sucedido!");
+    } else {
+      console.log("Exercício 5: Usuário ou senha incorretos.");
+    }
+
+    // Exercício 6: Verificar idade para dirigir
+    let idade = 17;
+    if (idade >= 18) {
+      console.log("Exercício 6: Pode tirar carteira de motorista.");
+    } else {
+      console.log("Exercício 6: Ainda não pode dirigir.");
+    }
+
+    // Exercício 7: Tabuada do 5
+    let numeroTabuada = 5;
+    for (let i = 1; i <= 10; i++) {
+      console.log(`Exercício 7: ${numeroTabuada} x ${i} = ${numeroTabuada * i}`);
+    }
+
+    // Exercício 8: Somar números pares até 20
+    let somaPares = 0;
+    for (let i = 1; i <= 20; i++) {
+      if (i % 2 === 0) {
+        somaPares += i;
+      }
+    }
+    console.log("Exercício 8: Soma dos pares até 20:", somaPares);
+
+    // Exercício 9: Número positivo, negativo ou zero
+    let valor = -10;
+    if (valor > 0) {
+      console.log("Exercício 9: Número positivo.");
+    } else if (valor < 0) {
+      console.log("Exercício 9: Número negativo.");
+    } else {
+      console.log("Exercício 9: Número igual a zero.");
+    }
+
+    // Exercício 10: Adivinhação (simulação)
+    let numeroSecreto = 7;
+    let palpite = 5;
+    if (palpite === numeroSecreto) {
+      console.log("Exercício 10: Acertou o número!");
+    } else {
+      console.log("Exercício 10: Tente novamente!");
+    }
+
+  </script>
+</body>
+</html>

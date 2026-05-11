@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>matches() + verificação de existência</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+      .container {
+        display: flex;
+        gap: 32px;
+      }
+      .box {
+        width: 260px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 16px;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      li,
+      p {
+        background: #f5f5f5;
+        margin: 6px 0;
+        padding: 8px;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+      .toolbar {
+        margin-bottom: 16px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      input[type="text"] {
+        padding: 8px;
+        min-width: 260px;
+      }
+      button {
+        padding: 8px 12px;
+        cursor: pointer;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+      .log {
+        margin-top: 20px;
+        font-size: 14px;
+        white-space: pre-wrap;
+        background: #fbfbfb;
+        border: 1px dashed #ccc;
+        padding: 10px;
+        border-radius: 6px;
+        min-height: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Um único listener com e.target.matches()</h1>
+
+    <!-- Barra de ferramentas fora das duas divs -->
+    <div class="toolbar">
+      <input
+        id="selector"
+        type="text"
+        placeholder="Digite um seletor CSS. Ex: .lista li.item, .textos p.texto"
+      />
+      <button id="btn-check">Ver se existe no DOM</button>
+      <button id="btn-add-item">Adicionar item na lista</button>
+      <button id="btn-add-paragrafo">Adicionar parágrafo</button>
+    </div>
+
+    <div class="container">
+      <div class="box lista">
+        <h3>Lista</h3>
+        <ul>
+          <li class="item">Item 1</li>
+          <li class="item">Item 2</li>
+          <li class="item">Item 3</li>
+        </ul>
+      </div>
+
+      <div class="box textos">
+        <h3>Textos</h3>
+        <p class="texto">Parágrafo A</p>
+        <p class="texto">Parágrafo B</p>
+        <p class="texto">Parágrafo C</p>
+      </div>
+    </div>
+
+    <div class="log" id="log"></div>
+
+    <script>
+      const logBox = document.getElementById("log");
+      const selectorInput = document.getElementById("selector");
+
+      let contadorItem = 3;
+      let contadorTexto = 3;
+
+      // UM ÚNICO LISTENER GLOBAL:
+      document.addEventListener("click", (e) => {
+        // 1) Clique em itens da lista
+        if (e.target.matches(".lista li.item")) {
+          log(
+            `📌 Clicou no ${e.target.textContent} (matches: ".lista li.item")`
+          );
+          return; // evita cair nos próximos ifs
+        }
+
+        // 2) Clique em parágrafos da área "textos"
+        if (e.target.matches(".textos p.texto")) {
+          log(
+            `📝 Clicou em: ${e.target.textContent} (matches: ".textos p.texto")`
+          );
+          return;
+        }
+
+        // 3) Clique no botão "Ver se existe no DOM"
+        if (e.target.matches("#btn-check")) {
+          const seletor = selectorInput.value.trim();
+          if (!seletor) {
+            log("⚠️ Informe um seletor CSS para testar.");
+            return;
+          }
+
+          // Para saber se EXISTE algum elemento correspondente, use querySelector:
+          const el = document.querySelector(seletor);
+
+          if (el) {
+            // aqui, `el.matches(seletor)` será true por construção (já foi encontrado pelo seletor),
+            // mas mostramos que matches testa se ESTE elemento corresponde ao seletor.
+            log(
+              `✅ Existe pelo menos um elemento para "${seletor}".\n• Primeiro encontrado: <${el.tagName.toLowerCase()}${
+                el.id ? ` id="${el.id}"` : ""
+              }${
+                el.className ? ` class="${el.className}"` : ""
+              }>.\n• el.matches(seletor): ${el.matches(seletor)}`
+            );
+          } else {
+            log(`❌ Não existe elemento que corresponda a "${seletor}".`);
+          }
+          return;
+        }
+
+        // 4) Clique em "Adicionar item na lista"
+        if (e.target.matches("#btn-add-item")) {
+          contadorItem += 1;
+          const ul = document.querySelector(".lista ul");
+          const li = document.createElement("li");
+          li.className = "item";
+          li.textContent = `Item ${contadorItem}`;
+          ul.appendChild(li);
+          log(
+            `➕ Adicionado: ${li.textContent} (delegação continua funcionando)`
+          );
+          return;
+        }
+
+        // 5) Clique em "Adicionar parágrafo"
+        if (e.target.matches("#btn-add-paragrafo")) {
+          contadorTexto += 1;
+          const box = document.querySelector(".textos");
+          const p = document.createElement("p");
+          p.className = "texto";
+          p.textContent = `Parágrafo ${String.fromCharCode(
+            64 + contadorTexto
+          )}`;
+          box.appendChild(p);
+          log(
+            `➕ Adicionado: ${p.textContent} (delegação continua funcionando)`
+          );
+          return;
+        }
+      });
+
+      function log(msg) {
+        logBox.textContent = `${msg}\n\n${logBox.textContent}`;
+      }
+    </script>
+  </body>
+</html>
